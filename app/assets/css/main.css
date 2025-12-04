@@ -1,0 +1,355 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+/* ============================================
+   CSS ПЕРЕМЕННЫЕ ДЛЯ ЦВЕТОВ
+   ============================================ */
+:root,
+.light {
+  /* Primary - красный (#CD2628) для кнопок */
+  --color-primary-500: #CD2628;
+  --color-primary-600: #b92224;
+  --color-primary-700: #a41e20;
+  
+  /* Secondary - синий (#0961A0) для остальных элементов */
+  --color-secondary-500: #0961A0;
+  --color-secondary-600: #085790;
+  --color-secondary-700: #074e80;
+  
+  /* Legacy переменные для совместимости */
+  --color-primary: #CD2628;
+  --color-secondary: #0961A0;
+  
+  /* Семантические цвета */
+  --color-success: #10b981;
+  --color-danger: #ef4444;
+  --color-warning: #f59e0b;
+  
+  /* Nuxt UI внутренние переменные для primary (красный) */
+  --ui-primary-50: #fdf4f4 !important;
+  --ui-primary-100: #f8dedf !important;
+  --ui-primary-200: #f0bebf !important;
+  --ui-primary-300: #e69394 !important;
+  --ui-primary-400: #dc6769 !important;
+  --ui-primary-500: #CD2628 !important;
+  --ui-primary-600: #b92224 !important;
+  --ui-primary-700: #a41e20 !important;
+  --ui-primary-800: #901b1c !important;
+  --ui-primary-900: #7b1718 !important;
+  --ui-primary-950: #5a1112 !important;
+  
+  /* Nuxt UI внутренние переменные для green (переопределяем на красный) */
+  --ui-green-50: #fdf4f4 !important;
+  --ui-green-100: #f8dedf !important;
+  --ui-green-200: #f0bebf !important;
+  --ui-green-300: #e69394 !important;
+  --ui-green-400: #dc6769 !important;
+  --ui-green-500: #CD2628 !important;
+  --ui-green-600: #b92224 !important;
+  --ui-green-700: #a41e20 !important;
+  --ui-green-800: #901b1c !important;
+  --ui-green-900: #7b1718 !important;
+  --ui-green-950: #5a1112 !important;
+  
+  /* Также переопределяем стандартные Tailwind переменные для red */
+  --color-red-50: #fdf4f4 !important;
+  --color-red-100: #f8dedf !important;
+  --color-red-200: #f0bebf !important;
+  --color-red-300: #e69394 !important;
+  --color-red-400: #dc6769 !important;
+  --color-red-500: #CD2628 !important;
+  --color-red-600: #b92224 !important;
+  --color-red-700: #a41e20 !important;
+  --color-red-800: #901b1c !important;
+  --color-red-900: #7b1718 !important;
+  --color-red-950: #5a1112 !important;
+  
+  /* Переопределяем green на красный */
+  --color-green-50: #fdf4f4 !important;
+  --color-green-100: #f8dedf !important;
+  --color-green-200: #f0bebf !important;
+  --color-green-300: #e69394 !important;
+  --color-green-400: #dc6769 !important;
+  --color-green-500: #CD2628 !important;
+  --color-green-600: #b92224 !important;
+  --color-green-700: #a41e20 !important;
+  --color-green-800: #901b1c !important;
+  --color-green-900: #7b1718 !important;
+  --color-green-950: #5a1112 !important;
+}
+
+.dark {
+  --color-bg-primary: #111827;
+  --color-bg-secondary: #1f2937;
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #d1d5db;
+}
+
+/* ============================================
+   АНИМАЦИИ
+   ============================================ */
+@layer utilities {
+  /* Анимации при монтировании */
+  .animate-fade-in-up {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+  
+  .animate-fade-in-up-delay-100 {
+    animation: fadeInUp 0.6s ease-out 0.1s forwards;
+    opacity: 0;
+  }
+  
+  .animate-fade-in-up-delay-200 {
+    animation: fadeInUp 0.6s ease-out 0.2s forwards;
+    opacity: 0;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Анимации при скролле */
+  .scroll-animate {
+    opacity: 0;
+    transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1), 
+                transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity, transform;
+  }
+
+  .scroll-animate.animate-in-view {
+    opacity: 1;
+  }
+
+  .scroll-fade-up {
+    transform: translateY(50px);
+  }
+
+  .scroll-fade-up.animate-in-view {
+    transform: translateY(0);
+  }
+
+  .scroll-fade-left {
+    transform: translateX(-50px);
+  }
+
+  .scroll-fade-left.animate-in-view {
+    transform: translateX(0);
+  }
+
+  .scroll-fade-right {
+    transform: translateX(50px);
+  }
+
+  .scroll-fade-right.animate-in-view {
+    transform: translateX(0);
+  }
+
+  .scroll-scale {
+    transform: scale(0.85);
+  }
+
+  .scroll-scale.animate-in-view {
+    transform: scale(1);
+  }
+
+  /* Анимации Header */
+  .header-visible {
+    animation: slideDown 0.5s ease-out forwards;
+  }
+
+  .header-scrolled {
+    backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .header-scrolled {
+    background-color: rgba(17, 24, 39, 0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+
+
+  /* Исправление дергания header при скролле */
+  header {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    /* Фиксируем высоту для предотвращения reflow */
+    contain: layout style paint;
+  }
+
+  /* Контейнер контента header - фиксированные размеры */
+  .header-content {
+    /* Фиксируем размеры для предотвращения reflow */
+    height: 4rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    box-sizing: border-box;
+    /* Плавный переход только для padding */
+    transition: padding-top 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                padding-bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .header-content-compact {
+    /* Уменьшаем padding, но сохраняем высоту контейнера */
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Логотип - фиксированные размеры, только transform */
+  .header-logo-container {
+    width: 120px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .header-logo-wrapper {
+    width: 120px;
+    height: 40px;
+    position: relative;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: left center;
+  }
+
+  .header-content-compact .header-logo-wrapper {
+    transform: scale(0.833);
+  }
+
+  .header-logo-image {
+    width: 120px;
+    height: 40px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+  }
+
+  /* Кнопка добавления - фиксированные размеры */
+  .header-add-button {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: center;
+  }
+
+  .header-add-button-compact {
+    transform: scale(0.9);
+  }
+
+  .header-add-button-text-short {
+    display: none;
+  }
+
+  .header-add-button-compact .header-add-button-text-full {
+    display: none;
+  }
+
+  .header-add-button-compact .header-add-button-text-short {
+    display: inline;
+  }
+
+  @media (min-width: 768px) {
+    .header-add-button-text-short {
+      display: none !important;
+    }
+
+    .header-add-button-compact .header-add-button-text-full {
+      display: inline !important;
+    }
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Page Transitions */
+  .page-enter-active,
+  .page-leave-active {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .page-enter-from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  .page-leave-to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  .page-enter-to,
+  .page-leave-from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Глобальный стиль для кнопок */
+  button,
+  [role="button"],
+  .cursor-pointer {
+    cursor: pointer;
+  }
+}
+
+/* ============================================
+   ПЕРЕОПРЕДЕЛЕНИЯ ДЛЯ NUXT UI КОМПОНЕНТОВ
+   ============================================ */
+@layer components {
+  /* Переопределение для компонентов, которые могут использовать green как дефолт */
+  [class*="u-progress"][class*="bg-green"],
+  [class*="u-tabs"][class*="bg-green"],
+  [class*="u-accordion"][class*="bg-green"],
+  .u-progress-indicator[class*="bg-green"],
+  .u-tabs-wrapper button[class*="bg-green"] {
+    background-color: var(--ui-primary-500) !important;
+  }
+  
+  /* Переопределение для secondary элементов */
+  [class*="bg-secondary-500"],
+  [class*="bg-secondary-600"],
+  [class*="bg-secondary-700"],
+  [class*="bg-secondary-800"] {
+    background-color: var(--color-secondary-500) !important;
+  }
+  
+  [class*="text-secondary-600"],
+  [class*="text-secondary-500"],
+  [class*="text-secondary-700"] {
+    color: var(--color-secondary-600) !important;
+  }
+  
+  [class*="border-secondary-600"],
+  [class*="border-secondary-500"],
+  [class*="border-secondary-700"] {
+    border-color: var(--color-secondary-600) !important;
+  }
+  
+  /* Переопределение для UAccordion icon */
+  .u-accordion-item-trigger-icon {
+    color: var(--ui-primary-500) !important;
+  }
+  
+  /* Переопределение для UTabs активной кнопки */
+  .u-tabs-wrapper button.active,
+  [class*="u-tabs"][class*="active"] {
+    background-color: var(--ui-primary-500) !important;
+    color: white !important;
+  }
+  
+  /* Переопределение для UProgress */
+  .u-progress-indicator {
+    background-color: var(--ui-primary-500) !important;
+  }
+}

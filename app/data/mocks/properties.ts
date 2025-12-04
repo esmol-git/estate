@@ -1,0 +1,311 @@
+/**
+ * Моки объектов недвижимости
+ * В production эти данные будут приходить с API
+ */
+import type { Property } from '~/types'
+
+export const mockProperties: Property[] = [
+  {
+    id: '1',
+    type: 'apartment',
+    status: 'active',
+    title: 'Квартира в новостройке, 2 комнаты',
+    description: 'Светлая просторная квартира в новом доме. Отличная планировка, большие окна, высокие потолки. Ремонт не требуется. Район с развитой инфраструктурой.',
+    price: 8500000,
+    address: 'ул. Ленина, д. 15, кв. 42',
+    city: 'Москва',
+    district: 'Центральный',
+    rooms: 2,
+    area: 65,
+    livingArea: 45,
+    kitchenArea: 12,
+    floor: 5,
+    totalFloors: 9,
+    year: 2023,
+    images: [
+      '/images/properties/1/1.jpg',
+      '/images/properties/1/2.jpg',
+      '/images/properties/1/3.jpg',
+    ],
+    features: ['Балкон', 'Парковка', 'Лифт', 'Консьерж'],
+    coordinates: {
+      lat: 55.7558,
+      lng: 37.6173
+    },
+    createdAt: new Date('2024-01-15'),
+    updatedAt: new Date('2024-01-20'),
+    views: 245
+  },
+  {
+    id: '2',
+    type: 'apartment',
+    status: 'active',
+    title: 'Трехкомнатная квартира с ремонтом',
+    description: 'Уютная трехкомнатная квартира в тихом районе. Качественный ремонт, современная мебель. Идеально для семьи с детьми. Рядом школа, детский сад, парк.',
+    price: 12500000,
+    address: 'пр. Мира, д. 28, кв. 15',
+    city: 'Москва',
+    district: 'Северный',
+    rooms: 3,
+    area: 95,
+    livingArea: 68,
+    kitchenArea: 15,
+    floor: 3,
+    totalFloors: 5,
+    year: 2018,
+    images: [
+      '/images/properties/2/1.jpg',
+      '/images/properties/2/2.jpg',
+    ],
+    features: ['Балкон', 'Лоджия', 'Парковка', 'Двор'],
+    coordinates: {
+      lat: 55.7512,
+      lng: 37.6184
+    },
+    createdAt: new Date('2024-01-10'),
+    updatedAt: new Date('2024-01-18'),
+    views: 189
+  },
+  {
+    id: '3',
+    type: 'house',
+    status: 'active',
+    title: 'Загородный дом с участком',
+    description: 'Красивый двухэтажный дом на участке 10 соток. Большая гостиная, кухня-столовая, 4 спальни, 2 санузла. Гараж, баня, беседка. Участок огорожен.',
+    price: 25000000,
+    address: 'д. Заречье, ул. Садовая, д. 5',
+    city: 'Московская область',
+    district: 'Одинцовский район',
+    rooms: 4,
+    area: 180,
+    livingArea: 150,
+    kitchenArea: 25,
+    floor: 2,
+    totalFloors: 2,
+    year: 2020,
+    images: [
+      '/images/properties/3/1.jpg',
+      '/images/properties/3/2.jpg',
+      '/images/properties/3/3.jpg',
+      '/images/properties/3/4.jpg',
+    ],
+    features: ['Участок 10 соток', 'Гараж', 'Баня', 'Беседка', 'Парковка'],
+    coordinates: {
+      lat: 55.6800,
+      lng: 37.2800
+    },
+    createdAt: new Date('2024-01-05'),
+    updatedAt: new Date('2024-01-12'),
+    views: 312
+  },
+  {
+    id: '4',
+    type: 'studio',
+    status: 'active',
+    title: 'Студия в центре города',
+    description: 'Современная студия с качественным ремонтом. Отличное расположение в центре, рядом метро, магазины, кафе. Подходит для молодых специалистов.',
+    price: 4500000,
+    address: 'ул. Тверская, д. 10, кв. 8',
+    city: 'Москва',
+    district: 'Центральный',
+    rooms: null,
+    area: 32,
+    livingArea: 28,
+    kitchenArea: 4,
+    floor: 2,
+    totalFloors: 6,
+    year: 2015,
+    images: [
+      '/images/properties/4/1.jpg',
+      '/images/properties/4/2.jpg',
+    ],
+    features: ['Балкон', 'Консьерж'],
+    coordinates: {
+      lat: 55.7558,
+      lng: 37.6173
+    },
+    createdAt: new Date('2024-01-20'),
+    updatedAt: new Date('2024-01-22'),
+    views: 156
+  },
+  {
+    id: '5',
+    type: 'apartment',
+    status: 'reserved',
+    title: 'Однокомнатная квартира',
+    description: 'Уютная однокомнатная квартира с балконом. Ремонт хороший, мебель входит в стоимость. Тихий двор, рядом парк.',
+    price: 5200000,
+    address: 'ул. Пушкина, д. 25, кв. 7',
+    city: 'Москва',
+    district: 'Западный',
+    rooms: 1,
+    area: 38,
+    livingArea: 28,
+    kitchenArea: 8,
+    floor: 4,
+    totalFloors: 5,
+    year: 2010,
+    images: [
+      '/images/properties/5/1.jpg',
+    ],
+    features: ['Балкон', 'Двор'],
+    coordinates: {
+      lat: 55.7512,
+      lng: 37.6184
+    },
+    createdAt: new Date('2024-01-08'),
+    updatedAt: new Date('2024-01-15'),
+    views: 98
+  },
+  {
+    id: '6',
+    type: 'commercial',
+    status: 'active',
+    title: 'Офисное помещение 100 м²',
+    description: 'Светлое офисное помещение в бизнес-центре. Отдельный вход, ресепшн, переговорная, рабочие зоны. Готово к использованию.',
+    price: 18000000,
+    address: 'ул. Деловая, д. 12, оф. 301',
+    city: 'Москва',
+    district: 'Деловой центр',
+    rooms: null,
+    area: 100,
+    floor: 3,
+    totalFloors: 5,
+    year: 2019,
+    images: [
+      '/images/properties/6/1.jpg',
+      '/images/properties/6/2.jpg',
+    ],
+    features: ['Отдельный вход', 'Парковка', 'Кондиционер', 'Охрана'],
+    coordinates: {
+      lat: 55.7558,
+      lng: 37.6173
+    },
+    createdAt: new Date('2024-01-12'),
+    updatedAt: new Date('2024-01-19'),
+    views: 67
+  },
+  {
+    id: '7',
+    type: 'apartment',
+    status: 'active',
+    title: 'Двухкомнатная квартира элит-класса',
+    description: 'Роскошная двухкомнатная квартира в элитном доме. Панорамные окна, вид на парк. Дорогой ремонт, премиум-материалы. Консьерж, подземный паркинг.',
+    price: 35000000,
+    address: 'пр. Премиум, д. 1, кв. 120',
+    city: 'Москва',
+    district: 'Премиум',
+    rooms: 2,
+    area: 120,
+    livingArea: 85,
+    kitchenArea: 20,
+    floor: 12,
+    totalFloors: 20,
+    year: 2022,
+    images: [
+      '/images/properties/7/1.jpg',
+      '/images/properties/7/2.jpg',
+      '/images/properties/7/3.jpg',
+      '/images/properties/7/4.jpg',
+    ],
+    features: ['Панорамные окна', 'Парковка', 'Консьерж', 'Фитнес', 'Бассейн'],
+    coordinates: {
+      lat: 55.7558,
+      lng: 37.6173
+    },
+    createdAt: new Date('2024-01-18'),
+    updatedAt: new Date('2024-01-21'),
+    views: 423
+  },
+  {
+    id: '8',
+    type: 'cottage',
+    status: 'active',
+    title: 'Коттедж в поселке',
+    description: 'Современный коттедж в закрытом поселке. 3 этажа, 5 спален, 3 санузла, просторная гостиная, кухня-столовая. Участок 15 соток, гараж на 2 машины.',
+    price: 45000000,
+    address: 'пос. Элитный, ул. Вишневая, д. 8',
+    city: 'Московская область',
+    district: 'Одинцовский район',
+    rooms: 5,
+    area: 250,
+    livingArea: 200,
+    kitchenArea: 30,
+    floor: 3,
+    totalFloors: 3,
+    year: 2021,
+    images: [
+      '/images/properties/8/1.jpg',
+      '/images/properties/8/2.jpg',
+      '/images/properties/8/3.jpg',
+    ],
+    features: ['Участок 15 соток', 'Гараж', 'Баня', 'Бассейн', 'Охрана'],
+    coordinates: {
+      lat: 55.6800,
+      lng: 37.2800
+    },
+    createdAt: new Date('2024-01-03'),
+    updatedAt: new Date('2024-01-10'),
+    views: 278
+  },
+  {
+    id: '9',
+    type: 'apartment',
+    status: 'sold',
+    title: 'Однокомнатная квартира (продана)',
+    description: 'Квартира продана.',
+    price: 4800000,
+    address: 'ул. Примерная, д. 5, кв. 12',
+    city: 'Москва',
+    district: 'Южный',
+    rooms: 1,
+    area: 35,
+    livingArea: 25,
+    kitchenArea: 7,
+    floor: 2,
+    totalFloors: 5,
+    year: 2012,
+    images: [
+      '/images/properties/9/1.jpg',
+    ],
+    features: ['Балкон'],
+    createdAt: new Date('2023-12-20'),
+    updatedAt: new Date('2024-01-05'),
+    views: 145
+  },
+  {
+    id: '10',
+    type: 'apartment',
+    status: 'active',
+    title: 'Четырехкомнатная квартира',
+    description: 'Просторная четырехкомнатная квартира для большой семьи. Отдельные комнаты, большая гостиная, кухня-столовая. Ремонт хороший, можно заселяться.',
+    price: 18500000,
+    address: 'ул. Семейная, д. 30, кв. 45',
+    city: 'Москва',
+    district: 'Восточный',
+    rooms: 4,
+    area: 140,
+    livingArea: 100,
+    kitchenArea: 18,
+    floor: 7,
+    totalFloors: 9,
+    year: 2017,
+    images: [
+      '/images/properties/10/1.jpg',
+      '/images/properties/10/2.jpg',
+      '/images/properties/10/3.jpg',
+    ],
+    features: ['Балкон', 'Лоджия', 'Парковка', 'Лифт', 'Двор'],
+    coordinates: {
+      lat: 55.7512,
+      lng: 37.6184
+    },
+    createdAt: new Date('2024-01-14'),
+    updatedAt: new Date('2024-01-20'),
+    views: 201
+  }
+]
+
+
+
+
